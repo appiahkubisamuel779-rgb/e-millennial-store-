@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Millennial Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo-link" href="#intro">
+      <img src="images/EMS.svg" alt="EMS Logo" class="logo-mark" />
+      <span class="logo-text">EMS</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#intro">Intro</a>
+      <a href="#about">About</a>
+      <a href="#products">Shop</a>
+    </nav>
+    <button id="cartToggle" class="cart-button" type="button" aria-label="Open shopping cart">
+      <img src="images/cart.svg" alt="Cart" class="cart-icon" />
+      <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="intro" class="hero-section">
+      <div class="hero-copy">
+        <span class="eyebrow">The E-Millenial Store</span>
+        <h1>Stylish gadgets for every millennial</h1>
+        <p>EMS is a modern gadget store built for mobile phones, laptops, watches and everyday tech accessories.</p>
+        <a href="#products" class="btn btn-primary">Shop Now</a>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <img src="images/heroImage.png" alt="E-Millennial Store hero" />
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-copy">
+        <h2>E-Millenial Store is an hypothetical online store for gadgets we believe every ‘Millenial’ or ‘Gen-Z’ should have today.</h2>
+        <p>We’ve got mobile phones, laptops, smartwatches and other gadgets. Explore all our gadgets and choose the ones that suit you.</p>
+      </div>
+    </section>
+
+    <section id="products" class="products-section">
+      <div class="section-header">
+        <h2>Our Gadgets</h2>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="footer-left">EMS</div>
+    <div class="footer-right">Designed and crafted by Appiah-Kubi Samuel</div>
+  </footer>
+
+  <div id="cartModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal dialog" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="modal-header">
+        <h2 id="cartTitle">Shopping Cart</h2>
+        <button id="cartClose" class="close-button" aria-label="Close cart">×</button>
+      </div>
+      <div class="modal-body">
+        <section class="cart-items-section">
+          <h3>Your items</h3>
+          <div id="cartItems" class="cart-items"></div>
+          <p id="emptyNotice" class="empty-notice">Your cart is empty. Add a product to begin.</p>
+        </section>
+
+        <section class="customer-form-section">
+          <h3>Customer details</h3>
+          <form id="customerForm" novalidate>
+            <div class="form-group">
+              <label for="customerName">Name</label>
+              <input id="customerName" name="name" type="text" placeholder="Jane Doe" required />
+              <span class="error-message" data-error-for="customerName"></span>
+            </div>
+            <div class="form-group">
+              <label for="customerEmail">Email</label>
+              <input id="customerEmail" name="email" type="email" placeholder="jane@example.com" required />
+              <span class="error-message" data-error-for="customerEmail"></span>
+            </div>
+            <div class="form-group">
+              <label for="customerPhone">Phone</label>
+              <input id="customerPhone" name="phone" type="tel" placeholder="08012345678" required />
+              <span class="error-message" data-error-for="customerPhone"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="summary-section">
+          <h3>Total</h3>
+          <div class="total-amount"><span id="cartSymbol">₦</span><span id="cartTotal">0</span></div>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button id="continueShopping" class="btn btn-secondary">Continue Shopping</button>
+        <button id="checkoutButton" class="btn btn-primary">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="summaryModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal dialog" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <div class="modal-header">
+        <h2 id="summaryTitle">Order confirmed</h2>
+      </div>
+      <div class="modal-body">
+        <p id="summaryMessage"></p>
+        <div class="order-summary" id="orderSummary"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="summaryOk" class="btn btn-primary">Ok</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
